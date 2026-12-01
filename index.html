@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhiansh Pathak | Finance, Cornell University</title>
+<meta name="description" content="Abhiansh (Abhi) Pathak, finance student at Cornell University's Dyson School. Experience, education, skills and contact.">
+<style>
+  :root {
+    --paper: #f6f5ef;
+    --card: #fbfaf6;
+    --sage: #e4ebdc;
+    --sage-deep: #c9d6bc;
+    --moss: #6f8763;
+    --ink: #33392f;
+    --muted: #6c7266;
+    --rule: #dcddd2;
+    --nav-h: 56px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246, 245, 239, 0.94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
+  .brand { font-size: 15px; font-weight: 600; text-decoration: none; letter-spacing: 0.04em; }
+  .links { display: flex; gap: 24px; list-style: none; }
+  .links a { text-decoration: none; font-size: 14px; color: var(--muted); letter-spacing: 0.05em; }
+  .links a:hover, .links a.active { color: var(--ink); }
+  .menu-btn {
+    display: none; background: none; border: 1px solid var(--rule); border-radius: 4px;
+    font: inherit; font-size: 13px; padding: 4px 12px; color: var(--ink); cursor: pointer;
+  }
+
+  /* Hero */
+  .hero { padding: 72px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 240px; gap: 48px; align-items: center; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--moss); margin-bottom: 14px; }
+  h1 { font-size: 42px; font-weight: 500; line-height: 1.2; letter-spacing: 0.01em; margin-bottom: 12px; }
+  .title { font-size: 18px; color: var(--muted); margin-bottom: 28px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-size: 14px; letter-spacing: 0.04em;
+    padding: 10px 20px; border-radius: 3px; border: 1px solid var(--moss);
+  }
+  .btn.solid { background: var(--moss); color: #fff; }
+  .btn.ghost { color: var(--moss); }
+  .btn:hover { opacity: 0.85; }
+  .photo {
+    width: 240px; aspect-ratio: 3 / 4; border-radius: 4px; overflow: hidden;
+    background: var(--sage); border: 1px solid var(--sage-deep);
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .photo .ph {
+    width: 100%; height: 100%; display: none; align-items: center; justify-content: center;
+    font-size: 48px; color: var(--moss); letter-spacing: 0.08em;
+  }
+  .photo.fallback img { display: none; }
+  .photo.fallback .ph { display: flex; }
+
+  /* Sections */
+  section.block { padding: 56px 0; border-top: 1px solid var(--rule); }
+  section.block.tint { background: var(--sage); border-top-color: var(--sage-deep); }
+  h2 {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--moss); margin-bottom: 28px;
+  }
+  .about p { font-size: 18px; max-width: 680px; }
+
+  .item { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .item:first-of-type { padding-top: 0; }
+  .item:last-child { border-bottom: none; padding-bottom: 0; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .org { font-size: 17px; font-weight: 600; }
+  .dates { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+  .role { font-size: 15px; color: var(--moss); margin: 2px 0 10px; }
+  .item ul { list-style: none; }
+  .item li { position: relative; padding-left: 18px; color: var(--ink); font-size: 15px; margin-bottom: 6px; }
+  .item li::before {
+    content: ""; position: absolute; left: 2px; top: 0.75em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--sage-deep);
+  }
+  .tint .item { border-bottom-color: var(--sage-deep); }
+  .tint .item li::before { background: var(--moss); }
+  .note { font-size: 15px; color: var(--muted); margin-top: 4px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags span {
+    font-size: 14px; padding: 6px 14px; border-radius: 3px;
+    background: var(--card); border: 1px solid var(--rule);
+  }
+  .tag-group + .tag-group { margin-top: 22px; }
+  .tag-label { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 10px; }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .contact-card {
+    display: block; text-decoration: none; background: var(--card);
+    border: 1px solid var(--sage-deep); border-radius: 4px; padding: 18px 20px;
+  }
+  .contact-card:hover { border-color: var(--moss); }
+  .contact-card .k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--moss); }
+  .contact-card .v { font-size: 15px; word-break: break-word; }
+
+  footer { padding: 32px 0 40px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* Mobile */
+  @media (max-width: 760px) {
+    .menu-btn { display: block; }
+    .links {
+      display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule);
+    }
+    .links.open { display: flex; }
+    .links a { display: block; padding: 14px 24px; font-size: 15px; border-top: 1px solid var(--rule); }
+    .hero { padding: 40px 0 48px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .photo { order: -1; width: 160px; }
+    h1 { font-size: 32px; }
+    .title { font-size: 16px; }
+    .about p { font-size: 16px; }
+    section.block { padding: 44px 0; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Abhiansh Pathak</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Cornell University &middot; Dyson School</p>
+      <h1>Abhiansh (Abhi) Pathak</h1>
+      <p class="title">Finance student, B.S. Applied Economics &amp; Management</p>
+      <div class="btns">
+        <a class="btn solid" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="photo" id="photo">
+      <img src="profile.jpg" alt="Portrait of Abhiansh Pathak" width="240" height="320">
+      <div class="ph" aria-hidden="true">AP</div>
+    </div>
+  </div>
+</header>
+
+<section class="block about" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>I'm a first-year at Cornell's Dyson School of Applied Economics and Management, concentrating in finance. I've worked with a CFO's team on a $35M credit package, run econometric research on municipal tax equity in Brazil for Columbia Business School, and co-founded a platform that has handled $250K+ in transactions.</p>
+  </div>
+</section>
+
+<section class="block tint" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div class="item-head"><span class="org">AR Group of Restaurants LLC</span><span class="dates">Jun 2025 &ndash; Sep 2025</span></div>
+      <p class="role">Financial Strategy and Operations Intern</p>
+      <ul>
+        <li>Supported the CFO's team in managing a $35M credit package and prepared 12+ P&amp;L reports.</li>
+        <li>Researched cost-saving strategies that reduced energy use by 5.9% and processed 500+ payroll entries across multiple locations.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="org">Columbia University Business School</span><span class="dates">Dec 2024 &ndash; Jul 2026</span></div>
+      <p class="role">Research Assistant</p>
+      <ul>
+        <li>Conducted econometric analysis of municipal tax equity in Brazil using Stata and Excel.</li>
+        <li>Developed receipt-based tax catalog systems and produced policy recommendations, training local officials in data-driven decision-making.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="org">IRS VITA Tax Program</span><span class="dates">Nov 2024 &ndash; Present</span></div>
+      <p class="role">Certified Tax Preparer</p>
+      <ul>
+        <li>Filed 60+ federal and state tax returns for low-income families, securing $100K+ in refunds and credits.</li>
+        <li>Educated clients on tax compliance and financial literacy.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="org">FindAPandit</span><span class="dates">Sep 2022 &ndash; Present</span></div>
+      <p class="role">Co-Founder and Website Coder</p>
+      <ul>
+        <li>Led development of the first global platform connecting Hindu priests with families, supporting 510+ priests and $250K+ in secure transactions.</li>
+        <li>Collaborated with Shemaroo Media to scale the platform and provide country-wide services.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="org">AYLUS Chapter: Eco-Civic Youth Leadership</span><span class="dates">Aug 2023 &ndash; Present</span></div>
+      <p class="role">Co-Founder &amp; President</p>
+      <ul>
+        <li>Led a 55-member chapter through 24 sustainability and finance events, raising $3.2K and teaching financial literacy to 340+ low-income individuals.</li>
+        <li>Helped 8 local businesses reduce carbon emissions through green-tech guides and hands-on workshops.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="org">Independent Research</span><span class="dates">Jan 2023 &ndash; Jul 2025</span></div>
+      <p class="role">2&times; Paper Author and National Presenter</p>
+      <ul>
+        <li>Built a 97% accurate machine learning model forecasting global CO&#8322; emissions from economic indicators.</li>
+        <li>Presented as a 2&times; NJ Delegate to AJAS and engaged with policymakers through the Terrenus Institute in Brazil.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+
+    <div class="item">
+      <div class="item-head"><span class="org">Cornell University</span><span class="dates">Expected May 2030</span></div>
+      <p class="role">SC Johnson College of Business, Dyson School of Applied Economics and Management</p>
+      <p class="note">B.S. in Applied Economics and Management, concentration in Finance</p>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="org">High Technology High School</span><span class="dates">June 2026</span></div>
+      <p class="role">GPA 97.33/100 &middot; SAT 1590/1600</p>
+      <ul>
+        <li>National Merit Semifinalist; DECA 2&times; International Qualifier with a Top 10 test score at ICDC.</li>
+        <li>FBLA International Qualifier; TSA 2nd Place Nationally in Forensics.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block tint" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="tag-group">
+      <p class="tag-label">Finance</p>
+      <div class="tags">
+        <span>Financial Analysis</span><span>P&amp;L Management</span><span>Budgeting</span>
+        <span>Credit &amp; Risk Assessment</span><span>Tax Preparation</span><span>Data Analysis</span>
+      </div>
+    </div>
+    <div class="tag-group">
+      <p class="tag-label">Technical</p>
+      <div class="tags">
+        <span>Excel</span><span>Stata</span><span>Python</span><span>Java</span><span>Engineering</span>
+      </div>
+    </div>
+    <div class="tag-group">
+      <p class="tag-label">Leadership</p>
+      <div class="tags">
+        <span>Strategic Planning</span><span>Project Management</span><span>Public Speaking</span>
+        <span>Fundraising</span><span>Event Planning</span><span>Leadership</span>
+      </div>
+    </div>
+    <div class="tag-group">
+      <p class="tag-label">Languages</p>
+      <div class="tags">
+        <span>English</span><span>Gujarati</span><span>Hindi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:abhianshpathak@gmail.com">
+        <div class="k">Email</div>
+        <div class="v">abhianshpathak@gmail.com</div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/abhiansh-pathak" target="_blank" rel="noopener">
+        <div class="k">LinkedIn</div>
+        <div class="v">linkedin.com/in/abhiansh-pathak</div>
+      </a>
+      <a class="contact-card" href="resume.pdf" target="_blank" rel="noopener">
+        <div class="k">Resume</div>
+        <div class="v">Download PDF</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; <span id="yr">2026</span> Abhiansh Pathak</footer>
+
+<script>
+  (function () {
+    var photo = document.getElementById('photo');
+    var img = photo.querySelector('img');
+    function fail() { photo.classList.add('fallback'); }
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+
+    var btn = document.querySelector('.menu-btn');
+    var links = document.getElementById('nav-links');
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+
+    var navLinks = links.querySelectorAll('a');
+    var sections = Array.prototype.map.call(navLinks, function (a) { return document.querySelector(a.getAttribute('href')); });
+    function onScroll() {
+      var y = window.scrollY + 90, idx = -1;
+      sections.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) idx = sections.length - 1;
+      navLinks.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
